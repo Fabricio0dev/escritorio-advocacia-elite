@@ -1,0 +1,321 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Design tokens — Architectural Quiet Luxury
+   ========================================================================== */
+@theme {
+  --color-obsidian: #080a0f;
+  --color-ink: #0d1117;
+  --color-surface: #10141d;
+  --color-surface-2: #161b26;
+  --color-paper: #f5f2eb;
+  --color-paper-2: #ebe6da;
+  --color-paper-3: #fbf9f4;
+  --color-gold: #c6a87c;
+  --color-gold-hover: #dec39b;
+  --color-gold-ink: #7a5c32;
+  --color-ivory: #f8f6f1;
+  --color-mist: #94a3b8;
+  --color-graphite: #15171c;
+  --color-stone: #5b5f68;
+  --color-line: rgb(198 168 124 / 0.18);
+  --color-line-strong: rgb(198 168 124 / 0.32);
+  --color-line-dark: rgb(21 23 28 / 0.12);
+  --color-danger: #f0a39b;
+  --color-danger-ink: #a23b31;
+  --color-success: #9fd3b4;
+
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --breakpoint-xs: 26rem;
+  --breakpoint-3xl: 112rem;
+
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    background-color: var(--color-obsidian);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgb(198 168 124 / 0.85);
+    color: var(--color-graphite);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .tone-light :focus-visible {
+    outline-color: var(--color-gold-ink);
+  }
+
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* Elementos focáveis não ficam escondidos sob a navegação fixa ao receber foco (WCAG 2.4.11). */
+  :where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])) {
+    scroll-margin-block: 7rem 2rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Editorial italic emphasis inside display titles */
+  .font-display em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--color-gold);
+  }
+
+  .tone-light .font-display em {
+    color: var(--color-gold-ink);
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  /* Thin, quiet scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(198 168 124 / 0.35) transparent;
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+@utility container-luxe {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.2vw, 3.75rem);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Fine architectural grid used on dark surfaces */
+@utility bg-architect-grid {
+  background-image:
+    linear-gradient(to right, rgb(198 168 124 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(198 168 124 / 0.07) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+@utility bg-architect-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(21 23 28 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(21 23 28 / 0.06) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+@utility mask-radial-fade {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+@utility text-outline-gold {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(198 168 124 / 0.38);
+}
+
+@utility text-outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(21 23 28 / 0.16);
+}
+
+/* Subtle film grain — static SVG noise, no JS */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Underline that draws from left on hover / focus */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-luxe);
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Spotlight surface driven by --mx / --my CSS variables */
+@utility spotlight {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-luxe);
+    background: radial-gradient(520px circle at var(--mx) var(--my), rgb(198 168 124 / 0.13), transparent 42%);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-luxe);
+    padding: 1px;
+    background: radial-gradient(360px circle at var(--mx) var(--my), rgb(222 195 155 / 0.55), transparent 45%);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  &:hover::before,
+  &:hover::after,
+  &:focus-visible::before,
+  &:focus-visible::after {
+    opacity: 1;
+  }
+}
+
+/* Tipografia de documentos institucionais (Política de Privacidade) */
+@utility prose-legal {
+  color: var(--color-stone);
+  font-size: 1.02rem;
+  line-height: 1.85;
+
+  & > * + * {
+    margin-top: 1.1rem;
+  }
+
+  & ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  & li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+
+  & li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.95em;
+    width: 0.9rem;
+    height: 1px;
+    background: var(--color-gold-ink);
+  }
+
+  & a {
+    color: var(--color-graphite);
+    text-decoration: underline;
+    text-decoration-color: rgb(122 92 50 / 0.5);
+    text-underline-offset: 4px;
+    transition: color 0.3s;
+  }
+
+  & a:hover {
+    color: var(--color-gold-ink);
+  }
+
+  & strong {
+    color: var(--color-graphite);
+    font-weight: 600;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion — keep the experience calm and fully functional
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
